@@ -1,20 +1,67 @@
-# HTPP System
-We have seen face recognition and another security tech. available in the market. The Hand Tracking Password Protecting System or HTPP System is a way of making things cooler. Its a trick of special character to enter the HTPP System is just a safe and fun protocol of doing the usual work.
+# Hand-Tracking Passcode Recognition Prototype
 
-## How it Works
+A historical Python computer-vision project exploring a gesture-based passcode interface. The prototype uses a webcam stream, OpenCV-based fist detection, and a simple character-recognition pipeline to let a user draw a sequence of characters as a passcode.
 
-1. Firstly to run locally we need a python interpreter "https://www.python.org/downloads/" . Install the python interpreter and make sure to select the set path option while installing to automatically set the path of the python interpreter.
+> **Status: Archived learning project / proof of concept.** This repository is retained for reference and is not suitable for authentication, security-sensitive use, or deployment.
 
-2. Next, clone the repo and extract the files to the C drive user defaults folder (or any other folder)
-3. Now open the command prompt and go to the cloned folder using the cd command. 
+## Project overview
 
-### Installing the requirements
+The application combines:
 
-4. type "pip install -r requirements.txt" to install all the requirements necessary to run the code. It will take some time to install the requirements.
+- **Flask** for the web interface and HTTP routes.
+- **Flask-SocketIO** for communicating webcam frames and gesture updates between the browser and server.
+- **OpenCV** for image processing and fist detection using the Haar cascade in `fist.xml`.
+- **OpenCV KNN** for classifying character images using the supplied training data in `classifications.txt` and `flattened_images.txt`.
+- **SQLite** for the prototype's user and passcode records.
 
-### Running the code 
-5. Type "python app.py" to start the local server
-6. open the browser and go to URL "http://localhost:5000/"
-7. Fill in the required details and press submit 
-8. A page will pop-up. Try to make your desired character using fist and press save.
+The intended interaction is to open the web interface, provide a username/ID, draw a character sequence using the detected hand gesture, and compare the resulting sequence with the stored prototype record.
 
+## Repository contents
+
+| Path | Purpose |
+|---|---|
+| `app.py` | Flask application, webcam/gesture handling, and recognition flow |
+| `templates/` | Login, signup, drawing, and result pages |
+| `fist.xml` | Haar cascade classifier used for fist detection |
+| `classifications.txt` | Character labels for the KNN classifier |
+| `flattened_images.txt` | Flattened training samples for character recognition |
+| `requirements.txt` | Python dependencies from the original development environment |
+| `blank.jpg`, `training_chars*.png` | Supporting image assets |
+
+## Historical implementation flow
+
+1. The browser opens the Flask application.
+2. Webcam frames are sent to the server through the Socket.IO connection.
+3. OpenCV processes the frames and detects a fist gesture.
+4. Detected movement is used to form a character or drawing.
+5. The character-recognition pipeline classifies the drawing using the supplied training data.
+6. The prototype compares the resulting sequence with a stored record.
+
+Detection and recognition quality depend on camera position, lighting, background, hand visibility, and the original training samples.
+
+## Running the project
+
+This codebase reflects an older development environment and dependency set. It has not been modernised or validated against current Python, Flask, OpenCV, or browser versions.
+
+The original application expects a local SQLite database named `passcode.db`. **That database is intentionally not included in this repository.** It was removed during a security cleanup because it contained potentially personal information. Consequently, the application is not runnable end-to-end from a fresh checkout without a safe, newly created local database and a reviewed schema.
+
+Do not restore an old copy of the database or commit any database containing personal information. Do not use real names, email addresses, phone numbers, credentials, or other personal data for testing.
+
+## Security and limitations
+
+This is an educational prototype, not a secure authentication system. The original implementation has known limitations, including:
+
+- A hard-coded Flask secret key.
+- Mutable process-global state for user and gesture data.
+- User information passed through GET request parameters.
+- SQL statements assembled using string interpolation.
+- No production-grade authentication, session isolation, or authorization model.
+- Legacy dependencies and development-era configuration.
+
+The hand-drawn character sequence should not be treated as a cryptographically secure password. Do not expose this application to the public internet or use it to protect accounts, devices, or sensitive information.
+
+A production-quality successor would require a security redesign, parameterized database access, proper password hashing and session management, CSRF protection, input validation, dependency upgrades, and automated tests.
+
+## Project context
+
+This repository documents an early experiment in combining hand gestures, computer vision, and a browser-based interface. It is preserved as a learning reference rather than maintained software.
